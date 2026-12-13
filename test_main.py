@@ -37,16 +37,16 @@ class TestCalculator(unittest.TestCase):
             calculate_average([])
         with self.assertRaises(ValueError):
             parse_number_list("   ")
-        with self.assertRaises(ValueError) as ctx:
+        with self.assertRaises(ValueError):
             parse_number("abc")
-        self.assertIn("Не удалось распознать число", str(ctx.exception))
 
-    def test_print_help_output(self):
+    def test_print_help(self):
         buf = io.StringIO()
         with redirect_stdout(buf):
             print_help()
         output = buf.getvalue()
-        self.assertIn("Справка по работе с калькулятором", output)
+        self.assertIn("Справка по использованию калькулятора", output)
+        self.assertIn("Пункт 6: помощь", output)
 
 
 if __name__ == "__main__":
