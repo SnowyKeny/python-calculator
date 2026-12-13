@@ -32,7 +32,7 @@ def parse_number(raw_value: str) -> float:
     try:
         return float(raw_value.strip().replace(",", "."))
     except ValueError as exc:
-        raise ValueError(f"Некорректное число: «{raw_value}».") from exc
+        raise ValueError(f"Введено некорректное число: «{raw_value}».") from exc
 
 
 def parse_number_list(raw_line: str) -> list[float]:
@@ -89,7 +89,7 @@ def main() -> None:
             break
 
         else:
-            print("Ошибка: неверный пункт меню. Введите число от 1 до 6.")
+            print("Ошибка: выберите пункт меню от 1 до 7.")
 
 
 if __name__ == "__main__":
