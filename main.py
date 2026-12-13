@@ -32,7 +32,7 @@ def parse_number(raw_value: str) -> float:
     try:
         return float(raw_value.strip().replace(",", "."))
     except ValueError as exc:
-        raise ValueError(f"Некорректное число: «{raw_value}».") from exc
+        raise ValueError(f"Введено некорректное число: «{raw_value}».") from exc
 
 
 def parse_number_list(raw_line: str) -> list[float]:
@@ -44,6 +44,7 @@ def parse_number_list(raw_line: str) -> list[float]:
 
 
 def print_menu() -> None:
+    """Выводит главное меню консольного калькулятора."""
     print("\n--- Консольный калькулятор v1.1 ---")
     print("1. Сложение")
     print("2. Вычитание")
@@ -54,6 +55,7 @@ def print_menu() -> None:
 
 
 def main() -> None:
+    """Запускает основной цикл работы калькулятора."""
     operations = {
         "1": ("+", add),
         "2": ("-", subtract),
@@ -89,7 +91,7 @@ def main() -> None:
             break
 
         else:
-            print("Ошибка: неверный пункт меню. Введите число от 1 до 6.")
+            print("Ошибка: выберите пункт меню от 1 до 6.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Консольный калькулятор — ПР-5</title>
+</head>
+<body>
+  <h1 id="project-title">Консольный калькулятор</h1>
+  <p id="project-desc">Учебный Python-проект для арифметических операций и расчёта среднего значения.</p>
+  <ul>
+    <li>Сложение, вычитание, умножение и деление</li>
+    <li>Среднее арифметическое списка чисел</li>
+    <li>Проверка корректности ввода и деления на ноль</li>
+  </ul>
+  <button id="check-btn" type="button">Проверить соединение</button>
+  <pre id="result"></pre>
+
+  <script>
+    let fileName = "missing.json" // временно поменяй на "missing.json" для проверки 404
+
+    document.getElementById("check-btn").addEventListener("click", async () => {
+      const output = document.getElementById("result");
+      try {
+        const response = await fetch(fileName);
+        const bodyText = await response.text();
+        output.textContent = `Статус: ${response.status} ${response.statusText}\nОтвет:\n${bodyText}`;
+      } catch (error) {
+        output.textContent = `Ошибка запроса: ${error}`;
+      }
+    });
+  </script>
+</body>
+</html>
