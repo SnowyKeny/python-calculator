@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Проверка защиты от XSS</title>
+</head>
+<body>
+  <h2>Демонстрация безопасного вывода текста</h2>
+  <label for="comment-input">Комментарий:</label>
+  <input id="comment-input" type="text" placeholder="Введите текст или &lt;b&gt;Проверка&lt;/b&gt;" />
+  <button id="show-btn" type="button">Показать</button>
+  <p id="output"></p>
+
+  <script>
+    document.getElementById("show-btn").addEventListener("click", () => {
+      const text = document.getElementById("comment-input").value;
+      document.getElementById("output").textContent = text;
+    });
+  </script>
+</body>
+</html>

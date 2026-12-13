@@ -1,4 +1,7 @@
 ﻿__pycache__/
-*.pyc
 .venv/
+*.pyc
+*.log
 .env
+.env.*
+!.env.example
