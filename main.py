@@ -44,7 +44,7 @@ def parse_number_list(raw_line: str) -> list[float]:
 
 
 def print_menu() -> None:
-    print("\n--- Консольный калькулятор ---")
+    print("\n--- Консольный калькулятор v1.1 ---")
     print("1. Сложение")
     print("2. Вычитание")
     print("3. Умножение")
