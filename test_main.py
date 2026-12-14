@@ -8,7 +8,7 @@ from main import (
     multiply,
     parse_number,
     parse_number_list,
-    print_help,
+    print_menu,
     subtract,
 )
 
@@ -39,14 +39,14 @@ class TestCalculator(unittest.TestCase):
             parse_number_list("   ")
         with self.assertRaises(ValueError) as ctx:
             parse_number("abc")
-        self.assertIn("Не удалось распознать число", str(ctx.exception))
+        self.assertIn("Введено некорректное число", str(ctx.exception))
 
-    def test_print_help_output(self):
+    def test_print_menu_output(self):
         buf = io.StringIO()
         with redirect_stdout(buf):
-            print_help()
+            print_menu()
         output = buf.getvalue()
-        self.assertIn("Справка по работе с калькулятором", output)
+        self.assertIn("Консольный калькулятор", output)
 
 
 if __name__ == "__main__":
